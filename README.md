@@ -81,7 +81,7 @@ Server running on http://localhost:5000
 Go to **http://localhost:5000** in your browser.
 - **Book a Court**: choose a court and a start time, then confirm. Grey slots are already booked.
 - **Bookings**: see all bookings, then cancel or delete them.
-- **Manage Courts**: add courts, change prices, or set a court to maintenance.
+- **Manage Courts** (for the Apex authority): add courts, change prices, or set a court to maintenance.
 
 In Atlas you can now open **Browse Collections** and see the `courts` and `bookings` collections with your data.
 
