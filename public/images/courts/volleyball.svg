@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="400" height="240">
+<defs>
+  <radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity="0.35"/></radialGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fffbe0" stop-opacity="0.55"/><stop offset="100%" stop-color="#fffbe0" stop-opacity="0"/></radialGradient>
+  
+</defs>
+<rect width="400" height="240" fill="#2b5f9e"/>
+
+  <rect x="50" y="45" width="300" height="150" fill="#e0833a"/>
+  <g fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round">
+    <rect x="50" y="45" width="300" height="150"/>
+    <line x1="150" y1="45" x2="150" y2="195"/><line x1="250" y1="45" x2="250" y2="195"/>
+  </g>
+  <line x1="200" y1="32" x2="200" y2="208" stroke="#f7f7f7" stroke-width="5"/>
+  <line x1="200" y1="32" x2="200" y2="208" stroke="#222" stroke-width="5" stroke-dasharray="2 4" opacity="0.5"/>
+  <g fill="#3a3a3a"><circle cx="200" cy="30" r="5"/><circle cx="200" cy="210" r="5"/></g>
+
+<rect width="400" height="240" fill="url(#vig)"/>
+</svg>

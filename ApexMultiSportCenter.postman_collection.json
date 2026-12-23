@@ -1,0 +1,420 @@
+{
+  "info": {
+    "name": "Apex Multi Sport Center API",
+    "description": "Run the requests from top to bottom. \"Create court\" saves {{courtId}} and \"Create booking\" saves {{bookingId}}. Set {{bookingDate}} (Variables tab) to today or a future date in YYYY-MM-DD format.\n\nOpen 24/7. Hours: 0 = 12 AM, 8 = 8 AM, 13 = 1 PM, 18 = 6 PM, 23 = 11 PM, 24 = midnight (end of the day). A booking must end by 24.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "bookingDate",
+      "value": "2026-12-31"
+    },
+    {
+      "key": "courtId",
+      "value": ""
+    },
+    {
+      "key": "bookingId",
+      "value": ""
+    },
+    {
+      "key": "nightBookingId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}"
+      }
+    },
+    {
+      "name": "Courts",
+      "item": [
+        {
+          "name": "Create court",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.data && body.data._id) pm.collectionVariables.set(\"courtId\", body.data._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Futsal Arena X\",\n  \"sport\": \"Futsal\",\n  \"pricePerHour\": 2000,\n  \"description\": \"5-a-side turf with floodlights\"\n}"
+            },
+            "url": "{{baseUrl}}/courts"
+          }
+        },
+        {
+          "name": "Get all courts",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/courts"
+          }
+        },
+        {
+          "name": "Get courts by sport",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/courts?sport=Futsal"
+          }
+        },
+        {
+          "name": "Get court by id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/courts/{{courtId}}"
+          }
+        },
+        {
+          "name": "Update court (price)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pricePerHour\": 2200\n}"
+            },
+            "url": "{{baseUrl}}/courts/{{courtId}}"
+          }
+        },
+        {
+          "name": "Court availability on a date",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/courts/{{courtId}}/availability?date={{bookingDate}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Create booking (6 PM - 8 PM)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.data && body.data._id) pm.collectionVariables.set(\"bookingId\", body.data._id);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"court\": \"{{courtId}}\",\n  \"customerName\": \"Rahim\",\n  \"phone\": \"01711000000\",\n  \"date\": \"{{bookingDate}}\",\n  \"startHour\": 18,\n  \"endHour\": 20\n}"
+            },
+            "url": "{{baseUrl}}/bookings"
+          }
+        },
+        {
+          "name": "Double booking - 7 PM to 9 PM (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"court\": \"{{courtId}}\",\n  \"customerName\": \"Karim\",\n  \"phone\": \"01711000000\",\n  \"date\": \"{{bookingDate}}\",\n  \"startHour\": 19,\n  \"endHour\": 21\n}"
+            },
+            "url": "{{baseUrl}}/bookings"
+          }
+        },
+        {
+          "name": "Late night booking - 10 PM to 12 AM",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "if (body.data && body.data._id) pm.collectionVariables.set(\"nightBookingId\", body.data._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"court\": \"{{courtId}}\",\n  \"customerName\": \"Night Owls\",\n  \"phone\": \"01711000000\",\n  \"date\": \"{{bookingDate}}\",\n  \"startHour\": 22,\n  \"endHour\": 24\n}"
+            },
+            "url": "{{baseUrl}}/bookings"
+          }
+        },
+        {
+          "name": "Get all bookings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/bookings"
+          }
+        },
+        {
+          "name": "Get bookings by date",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/bookings?date={{bookingDate}}"
+          }
+        },
+        {
+          "name": "Get booking by id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/bookings/{{bookingId}}"
+          }
+        },
+        {
+          "name": "Cancel booking",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/bookings/{{bookingId}}/cancel"
+          }
+        },
+        {
+          "name": "Delete booking",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/bookings/{{bookingId}}"
+          }
+        },
+        {
+          "name": "Cancel late-night booking",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/bookings/{{nightBookingId}}/cancel"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Error cases",
+      "item": [
+        {
+          "name": "Past midnight - 11 PM to 1 AM (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"court\": \"{{courtId}}\",\n  \"customerName\": \"Rahim\",\n  \"phone\": \"01711000000\",\n  \"date\": \"{{bookingDate}}\",\n  \"startHour\": 23,\n  \"endHour\": 25\n}"
+            },
+            "url": "{{baseUrl}}/bookings"
+          }
+        },
+        {
+          "name": "Longer than 4 hours (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"court\": \"{{courtId}}\",\n  \"customerName\": \"Rahim\",\n  \"phone\": \"01711000000\",\n  \"date\": \"{{bookingDate}}\",\n  \"startHour\": 8,\n  \"endHour\": 14\n}"
+            },
+            "url": "{{baseUrl}}/bookings"
+          }
+        },
+        {
+          "name": "Date in the past (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"court\": \"{{courtId}}\",\n  \"customerName\": \"Rahim\",\n  \"phone\": \"01711000000\",\n  \"date\": \"2025-01-01\",\n  \"startHour\": 18,\n  \"endHour\": 20\n}"
+            },
+            "url": "{{baseUrl}}/bookings"
+          }
+        },
+        {
+          "name": "Missing fields (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sport\": \"Golf\",\n  \"pricePerHour\": -5\n}"
+            },
+            "url": "{{baseUrl}}/courts"
+          }
+        },
+        {
+          "name": "Invalid id (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/courts/123"
+          }
+        },
+        {
+          "name": "Unknown route (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/players"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete court (works once its bookings are cancelled)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/courts/{{courtId}}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="400" height="240">
+<defs>
+  <radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity="0.35"/></radialGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fffbe0" stop-opacity="0.55"/><stop offset="100%" stop-color="#fffbe0" stop-opacity="0"/></radialGradient>
+  
+</defs>
+<rect width="400" height="240" fill="#2a3640"/>
+
+  <rect x="60" y="30" width="280" height="180" fill="#3a8f63"/>
+  <g fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round">
+    <rect x="60" y="30" width="280" height="180"/>
+    <line x1="60" y1="46" x2="340" y2="46"/><line x1="60" y1="194" x2="340" y2="194"/>
+    <line x1="74" y1="30" x2="74" y2="210"/><line x1="326" y1="30" x2="326" y2="210"/>
+    <line x1="168" y1="30" x2="168" y2="210"/><line x1="232" y1="30" x2="232" y2="210"/>
+    <line x1="60" y1="120" x2="168" y2="120"/><line x1="232" y1="120" x2="340" y2="120"/>
+  </g>
+  <line x1="200" y1="22" x2="200" y2="218" stroke="#f2f2f2" stroke-width="4" stroke-dasharray="3 3"/>
+  <g fill="#cfd6da"><rect x="196" y="16" width="8" height="8" rx="2"/><rect x="196" y="216" width="8" height="8" rx="2"/></g>
+
+<rect width="400" height="240" fill="url(#vig)"/>
+</svg>

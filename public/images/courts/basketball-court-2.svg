@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="400" height="240">
+<defs>
+  <radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity="0.35"/></radialGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fffbe0" stop-opacity="0.55"/><stop offset="100%" stop-color="#fffbe0" stop-opacity="0"/></radialGradient>
+  
+</defs>
+<rect width="400" height="240" fill="#b97a3f"/>
+<line x1="0" y1="0" x2="400" y2="0" stroke="#000" stroke-opacity="0.09" stroke-width="1"/><line x1="0" y1="12" x2="400" y2="12" stroke="#000" stroke-opacity="0.09" stroke-width="1"/><line x1="0" y1="24" x2="400" y2="24" stroke="#000" stroke-opacity="0.09" stroke-width="1"/><line x1="0" y1="36" x2="400" y2="36" stroke="#000" stroke-opacity="0.09" stroke-width="1"/><line x1="0" y1="48" x2="400" y2="48" stroke="#000" stroke-opacity="0.09" stroke-width="1"/><line x1="0" y1="60" x2="400" y2="60" stroke="#000" stroke-opacity="0.09" stroke-width="1"/><line x1="0" y1="72" x2="400" y2="72" stroke="#000" stroke-opacity="0.09" stroke-width="1"/><line x1="0" y1="84" x2="400" y2="84" stroke="#000" stroke-opacity="0.09" stroke-width="1"/><line x1="0" y1="96" x2="400" y2="96" stroke="#000" stroke-opacity="0.09" stroke-width="1"/><line x1="0" y1="108" x2="400" y2="108" stroke="#000" stroke-opacity="0.09" stroke-width="1"/><line x1="0" y1="120" x2="400" y2="120" stroke="#000" stroke-opacity="0.09" stroke-width="1"/><line x1="0" y1="132" x2="400" y2="132" stroke="#000" stroke-opacity="0.09" stroke-width="1"/><line x1="0" y1="144" x2="400" y2="144" stroke="#000" stroke-opacity="0.09" stroke-width="1"/><line x1="0" y1="156" x2="400" y2="156" stroke="#000" stroke-opacity="0.09" stroke-width="1"/><line x1="0" y1="168" x2="400" y2="168" stroke="#000" stroke-opacity="0.09" stroke-width="1"/><line x1="0" y1="180" x2="400" y2="180" stroke="#000" stroke-opacity="0.09" stroke-width="1"/><line x1="0" y1="192" x2="400" y2="192" stroke="#000" stroke-opacity="0.09" stroke-width="1"/><line x1="0" y1="204" x2="400" y2="204" stroke="#000" stroke-opacity="0.09" stroke-width="1"/><line x1="0" y1="216" x2="400" y2="216" stroke="#000" stroke-opacity="0.09" stroke-width="1"/><line x1="0" y1="228" x2="400" y2="228" stroke="#000" stroke-opacity="0.09" stroke-width="1"/>
+  <rect x="30" y="92" width="72" height="56" fill="#b8322f"/><rect x="298" y="92" width="72" height="56" fill="#b8322f"/>
+  <circle cx="200" cy="120" r="28" fill="#b8322f"/>
+  <g fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round">
+    <rect x="30" y="20" width="340" height="200"/>
+    <line x1="200" y1="20" x2="200" y2="220"/>
+    <circle cx="200" cy="120" r="28"/>
+    <rect x="30" y="92" width="72" height="56"/><rect x="298" y="92" width="72" height="56"/>
+    <circle cx="102" cy="120" r="28"/><circle cx="298" cy="120" r="28"/>
+    <path d="M30 36 L72 36 A88 88 0 0 1 72 204 L30 204"/>
+    <path d="M370 36 L328 36 A88 88 0 0 0 328 204 L370 204"/>
+  </g>
+  <g stroke="#e8e8e8" stroke-width="4"><line x1="38" y1="106" x2="38" y2="134"/><line x1="362" y1="106" x2="362" y2="134"/></g>
+  <g fill="none" stroke="#ff7a1a" stroke-width="3"><circle cx="46" cy="120" r="6"/><circle cx="354" cy="120" r="6"/></g>
+
+<rect width="400" height="240" fill="url(#vig)"/>
+</svg>

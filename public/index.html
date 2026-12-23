@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Multi Sport Center · Court Booking</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-logo" src="images/logo-badge.png" alt="Apex Multi Sport Center logo" />
+      <span class="brand-name"><strong>APEX</strong><small>Multi Sport Center</small></span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="book">Book a Court</button>
+      <button class="tab-btn" data-tab="bookings">Bookings</button>
+      <button class="tab-btn" data-tab="courts">Manage Courts</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ BOOK A COURT ============ -->
+    <section id="tab-book" class="tab active">
+      <div class="hero">
+        <img class="hero-logo" src="images/logo-badge.png" alt="" />
+        <div class="hero-inner">
+          <p class="eyebrow">Futsal · Cricket · Basketball · Volleyball · Badminton · Tennis · Swimming</p>
+          <h1>Book your game.</h1>
+          <p class="hero-sub">Open <strong>24/7</strong>, every day of the year. Pick a court, choose a slot, play.</p>
+        </div>
+      </div>
+
+      <div class="book-layout">
+        <div class="courts-col">
+          <div class="section-head">
+            <h2><span class="step">1</span> Choose a court</h2>
+            <div class="chips" id="sport-chips"></div>
+          </div>
+          <div id="court-grid" class="court-grid"></div>
+        </div>
+
+        <aside class="panel">
+          <form id="booking-form" novalidate>
+            <h2><span class="step">2</span> Pick a time</h2>
+            <div id="selected-court" class="selected-court empty">Select a court on the left</div>
+
+            <label class="field">
+              <span>Date</span>
+              <input type="date" id="b-date" required />
+            </label>
+
+            <div class="slots-head">
+              <span class="field-label">Start time</span>
+              <span class="legend">
+                <i class="dot free"></i>Free
+                <i class="dot booked"></i>Booked
+                <i class="dot picked"></i>Yours
+              </span>
+            </div>
+            <div id="slot-grid" class="slot-grid"></div>
+
+            <label class="field">
+              <span>Duration</span>
+              <select id="b-duration">
+                <option value="1">1 hour</option>
+                <option value="2">2 hours</option>
+                <option value="3">3 hours</option>
+                <option value="4">4 hours</option>
+              </select>
+            </label>
+
+            <h2><span class="step">3</span> Your details</h2>
+            <div class="two-col">
+              <label class="field">
+                <span>Name</span>
+                <input type="text" id="b-name" placeholder="e.g. Rahim" required />
+              </label>
+              <label class="field">
+                <span>Phone</span>
+                <input type="tel" id="b-phone" placeholder="01XXXXXXXXX" required />
+              </label>
+            </div>
+
+            <div id="summary" class="summary"></div>
+            <button type="submit" id="b-submit" class="btn primary block" disabled>Confirm booking</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ BOOKINGS ============ -->
+    <section id="tab-bookings" class="tab">
+      <div class="page-head">
+        <div>
+          <h1>Bookings</h1>
+          <p class="muted">Every booking saved in MongoDB.</p>
+        </div>
+        <div class="filters">
+          <label class="field inline">
+            <span>Date</span>
+            <input type="date" id="f-date" />
+          </label>
+          <label class="field inline">
+            <span>Status</span>
+            <select id="f-status">
+              <option value="">All</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </label>
+          <button class="btn ghost" id="f-clear" type="button">Clear</button>
+        </div>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Court</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Customer</th>
+              <th class="num">Amount</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="bookings-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ MANAGE COURTS ============ -->
+    <section id="tab-courts" class="tab">
+      <div class="page-head">
+        <div>
+          <h1>Manage Courts</h1>
+          <p class="muted">Add courts, change prices or put a court under maintenance.</p>
+        </div>
+      </div>
+
+      <div class="manage-layout">
+        <form id="court-form" class="panel" novalidate>
+          <h2>Add a court</h2>
+          <label class="field">
+            <span>Name</span>
+            <input type="text" id="c-name" placeholder="e.g. Futsal Arena C" required />
+          </label>
+          <label class="field">
+            <span>Sport</span>
+            <select id="c-sport">
+              <option>Futsal</option>
+              <option>Cricket</option>
+              <option>Basketball</option>
+              <option>Volleyball</option>
+              <option>Badminton</option>
+              <option>Tennis</option>
+              <option>Swimming</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Price per hour (Tk)</span>
+            <input type="number" id="c-price" min="0" step="50" placeholder="1500" required />
+          </label>
+          <label class="field">
+            <span>Description</span>
+            <input type="text" id="c-desc" placeholder="Optional" />
+          </label>
+          <label class="field">
+            <span>Image URL</span>
+            <input type="text" id="c-image" placeholder="Optional - default picture for the sport" />
+          </label>
+          <button type="submit" class="btn primary block">Add court</button>
+        </form>
+
+        <div id="manage-list" class="manage-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
