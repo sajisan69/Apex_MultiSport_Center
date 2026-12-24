@@ -192,6 +192,24 @@
           }
         },
         {
+          "name": "User tries to see all users (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5000/api/users"
+          }
+        },
+        {
           "name": "Log in as admin",
           "event": [
             {
@@ -235,6 +253,24 @@
           "request": {
             "method": "GET",
             "url": "http://localhost:5000/api/auth/me"
+          }
+        },
+        {
+          "name": "Show all users",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5000/api/users"
           }
         }
       ]

@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 
 import connectDB from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
+import userRoutes from './routes/userRoutes.js';
 import courtRoutes from './routes/courtRoutes.js';
 import bookingRoutes from './routes/bookingRoutes.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
@@ -30,6 +31,7 @@ app.get('/api', (req, res) => {
   res.json({ success: true, message: 'Apex Multi Sport Center API is running' });
 });
 app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
 app.use('/api/courts', courtRoutes);
 app.use('/api/bookings', bookingRoutes);
 

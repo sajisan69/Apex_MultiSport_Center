@@ -131,6 +131,13 @@ Postman keeps the login cookie by itself after **Log in as admin**.
 
 Passwords are hashed with bcrypt, never stored as plain text.
 
+### Users
+| Method | URL | Who | Result |
+|---|---|---|---|
+| GET | `/users` | admin | all users (name, email, role) |
+
+Passwords are never included.
+
 ### Courts
 | Method | URL | Body | Result |
 |---|---|---|---|
