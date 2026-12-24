@@ -2,6 +2,8 @@ import Booking from '../models/Booking.js';
 import Court from '../models/Court.js';
 import { OPEN_HOUR, CLOSE_HOUR, MAX_HOURS, hourLabel, todayString } from '../utils/hours.js';
 
+const visibleFields = (req) => (req.user?.role === 'admin' ? '' : '-customerName -phone');
+
 export const getBookings = async (req, res, next) => {
   try {
     const { date, court, status, phone } = req.query;
@@ -9,9 +11,10 @@ export const getBookings = async (req, res, next) => {
     if (date) filter.date = date;
     if (court) filter.court = court;
     if (status) filter.status = status;
-    if (phone) filter.phone = phone;
+    if (phone && req.user?.role === 'admin') filter.phone = phone;
 
     const bookings = await Booking.find(filter)
+      .select(visibleFields(req))
       .populate('court', 'name sport pricePerHour')
       .sort({ date: -1, startHour: 1 });
 
@@ -23,7 +26,9 @@ export const getBookings = async (req, res, next) => {
 
 export const getBookingById = async (req, res, next) => {
   try {
-    const booking = await Booking.findById(req.params.id).populate('court', 'name sport pricePerHour');
+    const booking = await Booking.findById(req.params.id)
+      .select(visibleFields(req))
+      .populate('court', 'name sport pricePerHour');
     if (!booking) return res.status(404).json({ success: false, message: 'Booking not found' });
     res.status(200).json({ success: true, data: booking });
   } catch (err) {

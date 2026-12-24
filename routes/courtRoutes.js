@@ -7,17 +7,18 @@ import {
   deleteCourt,
   getAvailability,
 } from '../controllers/courtController.js';
+import { requireAdmin } from '../middleware/requireLogin.js';
 
 const router = express.Router();
 
 router.route('/')
   .get(getCourts)
-  .post(createCourt);
+  .post(requireAdmin, createCourt);
 
 router.get('/:id/availability', getAvailability);
 
 router.get('/:id', getCourtById);
-router.post('/:id/update', updateCourt);
-router.post('/:id/delete', deleteCourt);
+router.post('/:id/update', requireAdmin, updateCourt);
+router.post('/:id/delete', requireAdmin, deleteCourt);
 
 export default router;

@@ -21,6 +21,8 @@ Browser / Postman  ──request──▶  server.js  ──▶  routes  ──�
 | `server.js` | Starts Express, adds middleware, connects routes, connects to the database |
 | `config/db.js` | Connects to MongoDB Atlas using `MONGODB_URI` from `.env` |
 | `models/Court.js` | Shape and rules of a court (name, sport, pricePerHour, image, isActive) |
+| `models/User.js` | Shape and rules of a user (name, email, hashed password, role) |
+| `middleware/requireLogin.js` | Checks the login (401) and the admin role (403) |
 | `models/Booking.js` | Shape and rules of a booking (court, customer, date, hours, price, status) |
 | `controllers/` | The logic: what happens for each request |
 | `routes/` | Which URL + method runs which controller |
@@ -58,7 +60,12 @@ Open the `.env` file and replace the whole `MONGODB_URI` line. Add `/turfbooking
 ```
 MONGODB_URI=mongodb+srv://myuser:mypassword@cluster0.abcde.mongodb.net/turfbooking?retryWrites=true&w=majority
 PORT=5000
+JWT_SECRET=any-long-random-text
+ADMIN_EMAIL=admin@apex.com
+ADMIN_PASSWORD=choose-a-password
 ```
+
+`JWT_SECRET` signs the login cookie. Keep it private. Run `npm run admin` once to create the admin account from `ADMIN_EMAIL` and `ADMIN_PASSWORD`. The Postman collection logs in with `admin@apex.com` / `admin1234`, so use the same values or edit that request.
 
 If your password has special characters such as `@ # : /`, change your Atlas password to letters and numbers only. That's the easiest fix.
 
@@ -80,8 +87,8 @@ Server running on http://localhost:5000
 ### Step 4: Open the frontend
 Go to **http://localhost:5000** in your browser.
 - **Book a Court**: choose a court and a start time, then confirm. Grey slots are already booked.
-- **Bookings**: see all bookings, then cancel or delete them.
-- **Manage Courts** (for the Apex authority): add courts, change prices, or set a court to maintenance.
+- **Bookings** (admin only): see all bookings, then cancel or delete them.
+- **Manage Courts** (admin only): add courts, change prices, or set a court to maintenance.
 
 In Atlas you can now open **Browse Collections** and see the `courts` and `bookings` collections with your data.
 
@@ -101,6 +108,28 @@ The API uses only **GET** (read) and **POST** (create, update, cancel, delete).
 
 ### Health check
 `GET http://localhost:5000/health` (no `/api`) returns 200 when the server is running.
+
+### Login
+| Method | URL | Body | Result |
+|---|---|---|---|
+| POST | `/auth/signup` | `{ "name", "email", "password" }` | 201 created and logged in, or 409 if the email is used |
+| POST | `/auth/login` | `{ "email", "password" }` | 200, or 401 if wrong |
+| POST | `/auth/logout` | – | 200 |
+| GET | `/auth/me` | – | the logged-in user, or 401 |
+
+There are two roles. Sign up always creates a **user**; the **admin** is created with `npm run admin`.
+
+| Action | Visitor | User | Admin |
+|---|---|---|---|
+| See courts and free hours | yes | yes | yes |
+| Book a court | 401 | yes | yes |
+| Cancel or delete a booking | 401 | 403 | yes |
+| Add, update or delete a court | 401 | 403 | yes |
+| See customer names and phones | no | no | yes |
+
+Postman keeps the login cookie by itself after **Log in as admin**.
+
+Passwords are hashed with bcrypt, never stored as plain text.
 
 ### Courts
 | Method | URL | Body | Result |
@@ -153,6 +182,8 @@ You do **not** send a price. The server calculates `totalPrice = hours × priceP
 | 200 | OK | get / update / delete worked |
 | 201 | Created | new court or booking saved |
 | 400 | Bad request | missing field, invalid id, past date, outside hours |
+| 401 | Not logged in | no login, wrong email or password |
+| 403 | Not allowed | a normal user tries an admin action |
 | 404 | Not found | id does not exist, unknown URL |
 | 409 | Conflict | slot already booked, duplicate court name |
 | 500 | Server error | something unexpected |

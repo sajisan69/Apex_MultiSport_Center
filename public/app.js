@@ -70,10 +70,36 @@ async function api(path, { method = 'GET', body } = {}) {
     headers: body ? { 'Content-Type': 'application/json' } : undefined,
     body: body ? JSON.stringify(body) : undefined,
   });
+  if (res.status === 401) {
+    location.href = 'login.html?required=1';
+    throw new Error('Please log in first');
+  }
   const data = await res.json().catch(() => ({}));
   if (!res.ok || data.success === false) throw new Error(data.message || `Request failed (${res.status})`);
   return data;
 }
+
+async function loadAccount() {
+  const res = await fetch('/api/auth/me').catch(() => null);
+  const user = res?.ok ? (await res.json()).data : null;
+  $('#account').innerHTML = user
+    ? `<span class="account-name" title="${escapeHtml(user.email)}">${escapeHtml(user.name)}</span><button class="btn small outline" id="logout">Log out</button>`
+    : '<a class="btn small outline" href="login.html">Log in</a><a class="btn small primary" href="signup.html">Sign up</a>';
+
+  if (user?.role === 'admin') {
+    $('[data-tab="book"]').hidden = true;
+    $('[data-tab="bookings"]').hidden = false;
+    $('[data-tab="courts"]').hidden = false;
+    $('[data-tab="bookings"]').click();
+  }
+  setHeaderHeight();
+}
+
+$('#account').addEventListener('click', async (e) => {
+  if (e.target.id !== 'logout') return;
+  await fetch('/api/auth/logout', { method: 'POST' });
+  location.href = '/';
+});
 
 function toast(message, type = 'success') {
   const el = document.createElement('div');
@@ -727,6 +753,7 @@ $('#b-date').value = todayString();
 $('#b-date').min = todayString();
 renderDateChips();
 
+loadAccount();
 loadCourts().then(() => {
   const first = state.courts.find((c) => c.isActive);
   if (first) {

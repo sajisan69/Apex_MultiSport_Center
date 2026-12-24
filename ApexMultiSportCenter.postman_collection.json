@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Apex Multi Sport Center API (GET + POST)",
-    "description": "Run the requests from top to bottom. \"Create court\" saves {{courtId}} and \"Create booking\" saves {{bookingId}}. Set {{bookingDate}} (Variables tab) to today or a future date in YYYY-MM-DD format.\n\nOpen 24/7. Hours: 0 = 12 AM, 8 = 8 AM, 13 = 1 PM, 18 = 6 PM, 23 = 11 PM, 24 = midnight (end of the day). A booking must end by 24.",
+    "description": "Send \"Log in as admin\" first. A normal user can only create bookings. Managing courts and cancelling or deleting bookings need the admin.\n\nRun the requests from top to bottom. \"Create court\" saves {{courtId}} and \"Create booking\" saves {{bookingId}}. Set {{bookingDate}} (Variables tab) to today or a future date in YYYY-MM-DD format.\n\nOpen 24/7. Hours: 0 = 12 AM, 8 = 8 AM, 13 = 1 PM, 18 = 6 PM, 23 = 11 PM, 24 = midnight (end of the day). A booking must end by 24.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -29,6 +29,215 @@
         "method": "GET",
         "url": "http://localhost:5000/api"
       }
+    },
+    {
+      "name": "Login",
+      "item": [
+        {
+          "name": "Sign up (409 if already registered)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201 or 409\", () => pm.expect(pm.response.code).to.be.oneOf([201,409]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Demo Student\",\n  \"email\": \"demo@apex.com\",\n  \"password\": \"demo1234\"\n}"
+            },
+            "url": "http://localhost:5000/api/auth/signup"
+          }
+        },
+        {
+          "name": "Log out",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:5000/api/auth/logout"
+          }
+        },
+        {
+          "name": "Create court without login (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 401\", () => pm.expect(pm.response.code).to.be.oneOf([401]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"No Login Court\",\n  \"sport\": \"Futsal\",\n  \"pricePerHour\": 1000\n}"
+            },
+            "url": "http://localhost:5000/api/courts"
+          }
+        },
+        {
+          "name": "Wrong password (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 401\", () => pm.expect(pm.response.code).to.be.oneOf([401]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"demo@apex.com\",\n  \"password\": \"wrong-password\"\n}"
+            },
+            "url": "http://localhost:5000/api/auth/login"
+          }
+        },
+        {
+          "name": "Log in as user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"demo@apex.com\",\n  \"password\": \"demo1234\"\n}"
+            },
+            "url": "http://localhost:5000/api/auth/login"
+          }
+        },
+        {
+          "name": "User tries to create court (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"No Login Court\",\n  \"sport\": \"Futsal\",\n  \"pricePerHour\": 1000\n}"
+            },
+            "url": "http://localhost:5000/api/courts"
+          }
+        },
+        {
+          "name": "Log in as admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@apex.com\",\n  \"password\": \"admin1234\"\n}"
+            },
+            "url": "http://localhost:5000/api/auth/login"
+          }
+        },
+        {
+          "name": "My profile",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5000/api/auth/me"
+          }
+        }
+      ]
     },
     {
       "name": "Courts",

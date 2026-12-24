@@ -3,11 +3,17 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 
 import connectDB from './config/db.js';
+import authRoutes from './routes/authRoutes.js';
 import courtRoutes from './routes/courtRoutes.js';
 import bookingRoutes from './routes/bookingRoutes.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 
 dotenv.config();
+
+if (!process.env.JWT_SECRET) {
+  console.error('JWT_SECRET is missing. Add it to the .env file.');
+  process.exit(1);
+}
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -23,6 +29,7 @@ app.get('/health', (req, res) => {
 app.get('/api', (req, res) => {
   res.json({ success: true, message: 'Apex Multi Sport Center API is running' });
 });
+app.use('/api/auth', authRoutes);
 app.use('/api/courts', courtRoutes);
 app.use('/api/bookings', bookingRoutes);
 
