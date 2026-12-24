@@ -1,6 +1,3 @@
-// routes/bookingRoutes.js
-// URL + HTTP method -> controller function
-
 import express from 'express';
 import {
   getBookings,
@@ -13,13 +10,11 @@ import {
 const router = express.Router();
 
 router.route('/')
-  .get(getBookings)       // GET    /api/bookings
-  .post(createBooking);   // POST   /api/bookings
+  .get(getBookings)
+  .post(createBooking);
 
-router.put('/:id/cancel', cancelBooking); // PUT /api/bookings/:id/cancel
-
-router.route('/:id')
-  .get(getBookingById)    // GET    /api/bookings/:id
-  .delete(deleteBooking); // DELETE /api/bookings/:id
+router.get('/:id', getBookingById);
+router.post('/:id/cancel', cancelBooking);
+router.post('/:id/delete', deleteBooking);
 
 export default router;

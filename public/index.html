@@ -16,7 +16,6 @@
     <nav class="tabs" role="tablist">
       <button class="tab-btn active" data-tab="book">Book a Court</button>
       <button class="tab-btn" data-tab="bookings">Bookings</button>
-      <!-- for the Apex authority, not for customers -->
       <button class="tab-btn authority" data-tab="courts" id="nav-courts">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.5-3 8-7.5 9.5-4.5-1.5-7.5-5-7.5-9.5V6zM8.5 12l2.5 2.5 4.5-5" /></svg>
         <span>Manage Courts<small>Apex authority</small></span>
@@ -25,10 +24,8 @@
   </header>
 
   <main>
-    <!-- ============ BOOK A COURT ============ -->
     <section id="tab-book" class="tab active">
       <div class="hero">
-        <!-- court lines, tilted into perspective by the CSS -->
         <svg class="hero-court" viewBox="0 0 800 480" aria-hidden="true">
           <path d="M10 10h780v460H10zM400 10v460M10 120h130v240H10M790 120H660v240h130M10 185h55v110H10M790 185h-55v110h55M140 190a62 62 0 0 1 0 100M660 190a62 62 0 0 0 0 100" />
           <circle cx="400" cy="240" r="78" />
@@ -59,7 +56,6 @@
           <div id="court-grid" class="court-grid"></div>
         </div>
 
-        <!-- On small screens this panel is a bottom sheet -->
         <div id="sheet-backdrop" class="sheet-backdrop"></div>
         <aside class="panel booking-panel" aria-label="Pick a time">
           <form id="booking-form" novalidate>
@@ -118,7 +114,6 @@
               </div>
             </div>
 
-            <!-- Always visible at the bottom of the panel -->
             <div class="panel-foot">
               <div id="summary"></div>
               <p id="summary-hint" class="hint" aria-live="polite"></p>
@@ -129,7 +124,6 @@
       </div>
     </section>
 
-    <!-- ============ BOOKINGS ============ -->
     <section id="tab-bookings" class="tab">
       <div class="page-head">
         <div>
@@ -173,7 +167,6 @@
       </div>
     </section>
 
-    <!-- ============ MANAGE COURTS ============ -->
     <section id="tab-courts" class="tab">
       <div class="page-head">
         <div>
@@ -222,7 +215,6 @@
     </section>
   </main>
 
-  <!-- Prices and the booking confirmation -->
   <dialog id="dialog" class="dialog"></dialog>
 
   <div id="toasts" class="toasts" aria-live="polite"></div>

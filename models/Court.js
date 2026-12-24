@@ -1,6 +1,3 @@
-// models/Court.js
-// A court / turf that customers can book
-
 import mongoose from 'mongoose';
 
 const courtSchema = new mongoose.Schema(
@@ -26,16 +23,15 @@ const courtSchema = new mongoose.Schema(
     },
     description: { type: String, trim: true },
     image: {
-      type: String, // URL or path of a picture, e.g. "/images/courts/futsal-arena-a.svg"
+      type: String,
       trim: true,
-      // if no image is sent, use the default picture for the sport
       default: function () {
         return this.sport ? `/images/courts/${this.sport.toLowerCase()}.svg` : undefined;
       },
     },
-    isActive: { type: Boolean, default: true }, // false = under maintenance, cannot be booked
+    isActive: { type: Boolean, default: true },
   },
-  { timestamps: true } // adds createdAt and updatedAt
+  { timestamps: true }
 );
 
 const Court = mongoose.model('Court', courtSchema);

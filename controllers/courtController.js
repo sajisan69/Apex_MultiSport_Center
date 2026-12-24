@@ -1,12 +1,7 @@
-// controllers/courtController.js
-// CRUD for courts + an availability check for one date
-
 import Court from '../models/Court.js';
 import Booking from '../models/Booking.js';
 import { OPEN_HOUR, CLOSE_HOUR, todayString } from '../utils/hours.js';
 
-// @desc    Get all courts   (optional: ?sport=Futsal  ?active=true)
-// @route   GET /api/courts
 export const getCourts = async (req, res, next) => {
   try {
     const filter = {};
@@ -20,8 +15,6 @@ export const getCourts = async (req, res, next) => {
   }
 };
 
-// @desc    Get one court
-// @route   GET /api/courts/:id
 export const getCourtById = async (req, res, next) => {
   try {
     const court = await Court.findById(req.params.id);
@@ -32,8 +25,6 @@ export const getCourtById = async (req, res, next) => {
   }
 };
 
-// @desc    Create a court
-// @route   POST /api/courts
 export const createCourt = async (req, res, next) => {
   try {
     const court = await Court.create(req.body);
@@ -43,13 +34,11 @@ export const createCourt = async (req, res, next) => {
   }
 };
 
-// @desc    Update a court (price, name, isActive ...)
-// @route   PUT /api/courts/:id
 export const updateCourt = async (req, res, next) => {
   try {
     const court = await Court.findByIdAndUpdate(req.params.id, req.body, {
-      new: true,           // return the updated document
-      runValidators: true, // apply schema rules on update too
+      new: true,
+      runValidators: true,
     });
     if (!court) return res.status(404).json({ success: false, message: 'Court not found' });
     res.status(200).json({ success: true, message: 'Court updated', data: court });
@@ -58,8 +47,6 @@ export const updateCourt = async (req, res, next) => {
   }
 };
 
-// @desc    Delete a court (not allowed while it has upcoming confirmed bookings)
-// @route   DELETE /api/courts/:id
 export const deleteCourt = async (req, res, next) => {
   try {
     const court = await Court.findById(req.params.id);
@@ -77,7 +64,7 @@ export const deleteCourt = async (req, res, next) => {
       });
     }
 
-    await Booking.deleteMany({ court: court._id }); // remove its old bookings too
+    await Booking.deleteMany({ court: court._id });
     await court.deleteOne();
     res.status(200).json({ success: true, message: 'Court deleted', data: court });
   } catch (err) {
@@ -85,8 +72,6 @@ export const deleteCourt = async (req, res, next) => {
   }
 };
 
-// @desc    Which hours are booked / free on a date
-// @route   GET /api/courts/:id/availability?date=YYYY-MM-DD
 export const getAvailability = async (req, res, next) => {
   try {
     const { date } = req.query;
@@ -101,7 +86,6 @@ export const getAvailability = async (req, res, next) => {
       .select('startHour endHour')
       .sort('startHour');
 
-    // Mark every hour that is inside a booking
     const bookedHours = new Set();
     bookings.forEach((b) => {
       for (let h = b.startHour; h < b.endHour; h++) bookedHours.add(h);

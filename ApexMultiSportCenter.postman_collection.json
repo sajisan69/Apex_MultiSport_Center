@@ -1,14 +1,10 @@
 {
   "info": {
-    "name": "Apex Multi Sport Center API",
+    "name": "Apex Multi Sport Center API (GET + POST)",
     "description": "Run the requests from top to bottom. \"Create court\" saves {{courtId}} and \"Create booking\" saves {{bookingId}}. Set {{bookingDate}} (Variables tab) to today or a future date in YYYY-MM-DD format.\n\nOpen 24/7. Hours: 0 = 12 AM, 8 = 8 AM, 13 = 1 PM, 18 = 6 PM, 23 = 11 PM, 24 = midnight (end of the day). A booking must end by 24.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    {
-      "key": "baseUrl",
-      "value": "http://localhost:5000/api"
-    },
     {
       "key": "bookingDate",
       "value": "2026-12-31"
@@ -31,7 +27,7 @@
       "name": "Health check",
       "request": {
         "method": "GET",
-        "url": "{{baseUrl}}"
+        "url": "http://localhost:5000/api"
       }
     },
     {
@@ -61,36 +57,36 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Futsal Arena X\",\n  \"sport\": \"Futsal\",\n  \"pricePerHour\": 2000,\n  \"description\": \"5-a-side turf with floodlights\"\n}"
+              "raw": "{\n  \"name\": \"Test Court {{$timestamp}}\",\n  \"sport\": \"Futsal\",\n  \"pricePerHour\": 2000,\n  \"description\": \"5-a-side turf with floodlights\"\n}"
             },
-            "url": "{{baseUrl}}/courts"
+            "url": "http://localhost:5000/api/courts"
           }
         },
         {
           "name": "Get all courts",
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/courts"
+            "url": "http://localhost:5000/api/courts"
           }
         },
         {
           "name": "Get courts by sport",
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/courts?sport=Futsal"
+            "url": "http://localhost:5000/api/courts?sport=Futsal"
           }
         },
         {
           "name": "Get court by id",
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/courts/{{courtId}}"
+            "url": "http://localhost:5000/api/courts/{{courtId}}"
           }
         },
         {
           "name": "Update court (price)",
           "request": {
-            "method": "PUT",
+            "method": "POST",
             "header": [
               {
                 "key": "Content-Type",
@@ -101,14 +97,14 @@
               "mode": "raw",
               "raw": "{\n  \"pricePerHour\": 2200\n}"
             },
-            "url": "{{baseUrl}}/courts/{{courtId}}"
+            "url": "http://localhost:5000/api/courts/{{courtId}}/update"
           }
         },
         {
           "name": "Court availability on a date",
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/courts/{{courtId}}/availability?date={{bookingDate}}"
+            "url": "http://localhost:5000/api/courts/{{courtId}}/availability?date={{bookingDate}}"
           }
         }
       ]
@@ -151,7 +147,7 @@
               "mode": "raw",
               "raw": "{\n  \"court\": \"{{courtId}}\",\n  \"customerName\": \"Rahim\",\n  \"phone\": \"01711000000\",\n  \"date\": \"{{bookingDate}}\",\n  \"startHour\": 18,\n  \"endHour\": 20\n}"
             },
-            "url": "{{baseUrl}}/bookings"
+            "url": "http://localhost:5000/api/bookings"
           }
         },
         {
@@ -179,7 +175,7 @@
               "mode": "raw",
               "raw": "{\n  \"court\": \"{{courtId}}\",\n  \"customerName\": \"Karim\",\n  \"phone\": \"01711000000\",\n  \"date\": \"{{bookingDate}}\",\n  \"startHour\": 19,\n  \"endHour\": 21\n}"
             },
-            "url": "{{baseUrl}}/bookings"
+            "url": "http://localhost:5000/api/bookings"
           }
         },
         {
@@ -209,49 +205,49 @@
               "mode": "raw",
               "raw": "{\n  \"court\": \"{{courtId}}\",\n  \"customerName\": \"Night Owls\",\n  \"phone\": \"01711000000\",\n  \"date\": \"{{bookingDate}}\",\n  \"startHour\": 22,\n  \"endHour\": 24\n}"
             },
-            "url": "{{baseUrl}}/bookings"
+            "url": "http://localhost:5000/api/bookings"
           }
         },
         {
           "name": "Get all bookings",
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/bookings"
+            "url": "http://localhost:5000/api/bookings"
           }
         },
         {
           "name": "Get bookings by date",
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/bookings?date={{bookingDate}}"
+            "url": "http://localhost:5000/api/bookings?date={{bookingDate}}"
           }
         },
         {
           "name": "Get booking by id",
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/bookings/{{bookingId}}"
+            "url": "http://localhost:5000/api/bookings/{{bookingId}}"
           }
         },
         {
           "name": "Cancel booking",
           "request": {
-            "method": "PUT",
-            "url": "{{baseUrl}}/bookings/{{bookingId}}/cancel"
+            "method": "POST",
+            "url": "http://localhost:5000/api/bookings/{{bookingId}}/cancel"
           }
         },
         {
           "name": "Delete booking",
           "request": {
-            "method": "DELETE",
-            "url": "{{baseUrl}}/bookings/{{bookingId}}"
+            "method": "POST",
+            "url": "http://localhost:5000/api/bookings/{{bookingId}}/delete"
           }
         },
         {
           "name": "Cancel late-night booking",
           "request": {
-            "method": "PUT",
-            "url": "{{baseUrl}}/bookings/{{nightBookingId}}/cancel"
+            "method": "POST",
+            "url": "http://localhost:5000/api/bookings/{{nightBookingId}}/cancel"
           }
         }
       ]
@@ -284,7 +280,7 @@
               "mode": "raw",
               "raw": "{\n  \"court\": \"{{courtId}}\",\n  \"customerName\": \"Rahim\",\n  \"phone\": \"01711000000\",\n  \"date\": \"{{bookingDate}}\",\n  \"startHour\": 23,\n  \"endHour\": 25\n}"
             },
-            "url": "{{baseUrl}}/bookings"
+            "url": "http://localhost:5000/api/bookings"
           }
         },
         {
@@ -312,7 +308,7 @@
               "mode": "raw",
               "raw": "{\n  \"court\": \"{{courtId}}\",\n  \"customerName\": \"Rahim\",\n  \"phone\": \"01711000000\",\n  \"date\": \"{{bookingDate}}\",\n  \"startHour\": 8,\n  \"endHour\": 14\n}"
             },
-            "url": "{{baseUrl}}/bookings"
+            "url": "http://localhost:5000/api/bookings"
           }
         },
         {
@@ -340,7 +336,7 @@
               "mode": "raw",
               "raw": "{\n  \"court\": \"{{courtId}}\",\n  \"customerName\": \"Rahim\",\n  \"phone\": \"01711000000\",\n  \"date\": \"2025-01-01\",\n  \"startHour\": 18,\n  \"endHour\": 20\n}"
             },
-            "url": "{{baseUrl}}/bookings"
+            "url": "http://localhost:5000/api/bookings"
           }
         },
         {
@@ -368,7 +364,7 @@
               "mode": "raw",
               "raw": "{\n  \"sport\": \"Golf\",\n  \"pricePerHour\": -5\n}"
             },
-            "url": "{{baseUrl}}/courts"
+            "url": "http://localhost:5000/api/courts"
           }
         },
         {
@@ -386,7 +382,7 @@
           ],
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/courts/123"
+            "url": "http://localhost:5000/api/courts/123"
           }
         },
         {
@@ -404,7 +400,7 @@
           ],
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/players"
+            "url": "http://localhost:5000/api/players"
           }
         }
       ]
@@ -412,8 +408,8 @@
     {
       "name": "Delete court (works once its bookings are cancelled)",
       "request": {
-        "method": "DELETE",
-        "url": "{{baseUrl}}/courts/{{courtId}}"
+        "method": "POST",
+        "url": "http://localhost:5000/api/courts/{{courtId}}/delete"
       }
     }
   ]

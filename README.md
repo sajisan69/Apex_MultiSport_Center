@@ -97,6 +97,11 @@ In Atlas you can now open **Browse Collections** and see the `courts` and `booki
 
 Base URL: `http://localhost:5000/api`
 
+The API uses only **GET** (read) and **POST** (create, update, cancel, delete).
+
+### Health check
+`GET http://localhost:5000/health` (no `/api`) returns 200 when the server is running.
+
 ### Courts
 | Method | URL | Body | Result |
 |---|---|---|---|
@@ -105,8 +110,8 @@ Base URL: `http://localhost:5000/api`
 | GET | `/courts/:id` | – | one court |
 | GET | `/courts/:id/availability?date=2026-12-31` | – | booked hours + free hours for that date |
 | POST | `/courts` | `{ "name", "sport", "pricePerHour", "description" }` | 201 created |
-| PUT | `/courts/:id` | any field, e.g. `{ "pricePerHour": 2200 }` or `{ "isActive": false }` | 200 updated |
-| DELETE | `/courts/:id` | – | 200, **or 400 if it still has upcoming bookings** |
+| POST | `/courts/:id/update` | any field, e.g. `{ "pricePerHour": 2200 }` or `{ "isActive": false }` | 200 updated |
+| POST | `/courts/:id/delete` | – | 200, **or 400 if it still has upcoming bookings** |
 
 ### Bookings
 | Method | URL | Body | Result |
@@ -115,8 +120,8 @@ Base URL: `http://localhost:5000/api`
 | GET | `/bookings?date=2026-12-31&status=confirmed` | – | filtered (`court`, `phone` also work) |
 | GET | `/bookings/:id` | – | one booking |
 | POST | `/bookings` | see below | 201 confirmed, **or 409 if the slot is taken** |
-| PUT | `/bookings/:id/cancel` | – | status becomes `cancelled` and the slot is free again |
-| DELETE | `/bookings/:id` | – | removed permanently |
+| POST | `/bookings/:id/cancel` | – | status becomes `cancelled` and the slot is free again |
+| POST | `/bookings/:id/delete` | – | removed permanently |
 
 Example POST `/bookings` body:
 ```json
@@ -171,7 +176,7 @@ You do **not** send a price. The server calculates `totalPrice = hours × priceP
 ## Questions teachers often ask
 
 **What is REST / an API?**
-A way for programs to talk over HTTP. Each URL is a resource (`/courts`, `/bookings`), and the method says what to do: GET reads, POST creates, PUT updates, DELETE removes.
+A way for programs to talk over HTTP. Each URL is a resource (`/courts`, `/bookings`), and the method says what to do. REST normally uses GET, POST, PUT and DELETE. This project keeps to two: GET reads data and POST changes it, with the action in the URL (`/courts/:id/update`, `/bookings/:id/cancel`).
 
 **What is Express?** A Node.js framework for building servers and routes easily.
 
@@ -190,7 +195,7 @@ A way for programs to talk over HTTP. Each URL is a resource (`/courts`, `/booki
 **Why `async/await`?** Database calls take time. `await` waits for the result without blocking the server.
 
 **What is `req.params` vs `req.query` vs `req.body`?**
-`/courts/:id` → `req.params.id`; `/courts?sport=Futsal` → `req.query.sport`; JSON sent in POST/PUT → `req.body`.
+`/courts/:id` → `req.params.id`; `/courts?sport=Futsal` → `req.query.sport`; JSON sent in POST → `req.body`.
 
 **Why is the price calculated on the server?** So a user can't send a fake low price from Postman.
 

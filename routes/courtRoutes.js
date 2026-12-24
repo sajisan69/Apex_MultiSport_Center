@@ -1,6 +1,3 @@
-// routes/courtRoutes.js
-// URL + HTTP method -> controller function
-
 import express from 'express';
 import {
   getCourts,
@@ -14,14 +11,13 @@ import {
 const router = express.Router();
 
 router.route('/')
-  .get(getCourts)       // GET    /api/courts
-  .post(createCourt);   // POST   /api/courts
+  .get(getCourts)
+  .post(createCourt);
 
-router.get('/:id/availability', getAvailability); // GET /api/courts/:id/availability?date=
+router.get('/:id/availability', getAvailability);
 
-router.route('/:id')
-  .get(getCourtById)    // GET    /api/courts/:id
-  .put(updateCourt)     // PUT    /api/courts/:id
-  .delete(deleteCourt); // DELETE /api/courts/:id
+router.get('/:id', getCourtById);
+router.post('/:id/update', updateCourt);
+router.post('/:id/delete', deleteCourt);
 
 export default router;

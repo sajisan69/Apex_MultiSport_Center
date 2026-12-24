@@ -1,12 +1,7 @@
-// controllers/bookingController.js
-// Booking logic: checks the time, prevents double booking, calculates price
-
 import Booking from '../models/Booking.js';
 import Court from '../models/Court.js';
 import { OPEN_HOUR, CLOSE_HOUR, MAX_HOURS, hourLabel, todayString } from '../utils/hours.js';
 
-// @desc    Get all bookings   (optional: ?date=2026-12-28  ?court=<id>  ?status=confirmed  ?phone=...)
-// @route   GET /api/bookings
 export const getBookings = async (req, res, next) => {
   try {
     const { date, court, status, phone } = req.query;
@@ -17,7 +12,7 @@ export const getBookings = async (req, res, next) => {
     if (phone) filter.phone = phone;
 
     const bookings = await Booking.find(filter)
-      .populate('court', 'name sport pricePerHour') // replace the court id with court details
+      .populate('court', 'name sport pricePerHour')
       .sort({ date: -1, startHour: 1 });
 
     res.status(200).json({ success: true, count: bookings.length, data: bookings });
@@ -26,8 +21,6 @@ export const getBookings = async (req, res, next) => {
   }
 };
 
-// @desc    Get one booking
-// @route   GET /api/bookings/:id
 export const getBookingById = async (req, res, next) => {
   try {
     const booking = await Booking.findById(req.params.id).populate('court', 'name sport pricePerHour');
@@ -38,16 +31,12 @@ export const getBookingById = async (req, res, next) => {
   }
 };
 
-// @desc    Book a court
-// @route   POST /api/bookings
-// @body    { court, customerName, phone, date, startHour, endHour }
 export const createBooking = async (req, res, next) => {
   try {
     const { court: courtId, customerName, phone, date } = req.body;
     const startHour = Number(req.body.startHour);
     const endHour = Number(req.body.endHour);
 
-    // 1. The court must exist and be active
     if (!courtId) return res.status(400).json({ success: false, message: 'Court is required' });
     const court = await Court.findById(courtId);
     if (!court) return res.status(404).json({ success: false, message: 'Court not found' });
@@ -55,7 +44,6 @@ export const createBooking = async (req, res, next) => {
       return res.status(400).json({ success: false, message: `${court.name} is under maintenance` });
     }
 
-    // 2. The date must be valid and not in the past
     if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
       return res.status(400).json({ success: false, message: 'Date must be in YYYY-MM-DD format' });
     }
@@ -63,7 +51,6 @@ export const createBooking = async (req, res, next) => {
       return res.status(400).json({ success: false, message: 'Cannot book a date in the past' });
     }
 
-    // 3. The time must be whole hours within the day (open 24/7), and not too long
     if (!Number.isInteger(startHour) || !Number.isInteger(endHour)) {
       return res.status(400).json({ success: false, message: 'startHour and endHour must be whole numbers (0 = 12 AM, 13 = 1 PM, 24 = midnight)' });
     }
@@ -80,8 +67,6 @@ export const createBooking = async (req, res, next) => {
       return res.status(400).json({ success: false, message: `Maximum booking is ${MAX_HOURS} hours` });
     }
 
-    // 4. No double booking: look for a confirmed booking that overlaps this time.
-    //    Two time ranges overlap when: existing.start < new.end AND existing.end > new.start
     const clash = await Booking.findOne({
       court: court._id,
       date,
@@ -96,7 +81,6 @@ export const createBooking = async (req, res, next) => {
       });
     }
 
-    // 5. Calculate price on the server (never trust a price sent by the client)
     const totalPrice = (endHour - startHour) * court.pricePerHour;
 
     const booking = await Booking.create({
@@ -116,8 +100,6 @@ export const createBooking = async (req, res, next) => {
   }
 };
 
-// @desc    Cancel a booking (keeps the record, frees the slot)
-// @route   PUT /api/bookings/:id/cancel
 export const cancelBooking = async (req, res, next) => {
   try {
     const booking = await Booking.findById(req.params.id);
@@ -135,8 +117,6 @@ export const cancelBooking = async (req, res, next) => {
   }
 };
 
-// @desc    Delete a booking permanently
-// @route   DELETE /api/bookings/:id
 export const deleteBooking = async (req, res, next) => {
   try {
     const booking = await Booking.findByIdAndDelete(req.params.id);
